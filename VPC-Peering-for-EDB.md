@@ -16,6 +16,8 @@ The following is a reference for how the VPC peering was done via a Transit Gate
 
 6. In the mermaid account, go to the VPC route table for the "Application" subnets and add a route to the related (AZ) EDB "private" subnet.
 
+> NOTE: the above is wrong and breaks for cross AZ. See below for an update.
+
 ```
 Private Subnets
 
@@ -37,3 +39,10 @@ private - 1c - 10.0.32.0/20
 <img width="1474" height="830" alt="image" src="https://github.com/user-attachments/assets/91d4e230-af1f-44c8-86fd-9751b5c009c4" />
 
 8. Test access from mermaid-api container to EDB cluster endpoint.
+
+## CONNECTION UPDATE
+
+The above did not work and after troubleshooting the following changes were made:
+
+- The route tables in the Mermaid account need to route all traffic destined to `10.0.0.0/16` to the Transit Gateway. So the above route table configurations should be changes to `10.0.0.0/16`. This is so traffic can cross AZs.
+- EDB auto deploys create a security group for the EKS instances, but only allows traffic from `10.0.0.0/16` to the K8s ephemeral ports (ie: 1024 - 65535). A new rule needs to be added to allow the same traffic but from the Mermaid VPC, which is CIDR `10.10.0.0/16`.
