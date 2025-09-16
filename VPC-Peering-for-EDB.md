@@ -1,6 +1,7 @@
 The following is a reference for how the VPC peering was done via a Transit Gateway.
 
 > Note: there are 2 accounts mermaid (554812291621) and EDB (222359267576)
+> Note: the below is out of date, and an update has been added to the bottom.
 
 1. Ensure the parent account allows resource sharing via `Resource Access Manager`.
 2. Create a transit gateway with auto accept attachments:
